@@ -120,14 +120,14 @@ class ConfigFactoryTest : BaseDbTest() {
         Assert.assertFalse(config1.isContinuous)
         Assert.assertNull(config1.authenticator)
         Assert.assertNull(config1.headers)
-        Assert.assertEquals(Defaults.Replicator.MAX_ATTEMPTS_SINGLE_SHOT, config1.maxAttempts)
+        Assert.assertEquals(0, config1.maxAttempts)
         Assert.assertEquals(Defaults.Replicator.HEARTBEAT, config1.heartbeat)
         Assert.assertTrue(config1.isAutoPurgeEnabled)
 
         val config2 = config1.newConfig(collectConfig, testEndpoint, maxAttempts = 200)
 
         Assert.assertNotSame(config1, config2)
-        Assert.assertEquals(Defaults.Replicator.MAX_ATTEMPTS_SINGLE_SHOT, config1.maxAttempts)
+        Assert.assertEquals(0, config1.maxAttempts)
         Assert.assertEquals(200, config2.maxAttempts)
     }
 }
