@@ -145,7 +145,7 @@ class WorkManagerReplicatorConfiguration private constructor(replConfig: Replica
                 Log.d(LogDomain.REPLICATOR, "ReplicatorConfiguration.heartbeat ignored: ${rConfig.heartbeat}")
             }
 
-            if (rConfig.maxAttempts != Defaults.Replicator.MAX_ATTEMPTS_SINGLE_SHOT) {
+            if (rConfig.maxAttempts != 0) {
                 Log.d(LogDomain.REPLICATOR, "ReplicatorConfiguration.maxAttempts ignored: ${rConfig.maxAttempts}")
             }
 
