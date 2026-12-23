@@ -16,6 +16,7 @@
 package com.couchbase.lite.internal.logging;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 
 /**
@@ -25,4 +26,14 @@ public final class LogTagging {
     private LogTagging() { } // Utility class
 
     public static boolean isTagged(@NonNull LogTagCategory category) { return false; }
+
+    // Nothing is tagged: the value is logged as it is, with no wrapper
+    @Nullable
+    public static Object ud(@Nullable Object value) { return value; }
+
+    @Nullable
+    public static Object sd(@Nullable Object value) { return value; }
+
+    @Nullable
+    public static Object md(@Nullable Object value) { return value; }
 }
